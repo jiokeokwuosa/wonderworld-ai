@@ -1,13 +1,8 @@
 import { HttpError } from "@/lib/errors";
-import {
-  completeText,
-  summarizeProductReviews,
-  summarizeProductReviewsWithOllama,
-} from "@/server/llm/client";
+import { summarizeProductReviewsWithOllama } from "@/server/llm/client";
 import { REVIEW_SUMMARY_TTL_DAYS } from "@/lib/products/constants";
 import { daysFromNow } from "@/utils/date";
 import { buildReviewSummaryInput } from "@/utils/server/build-review-summary-input";
-import { reviewSummaryInstructions } from "@/server/llm/prompts/generate-prompt";
 import {
   LATEST_REVIEWS_LIMIT,
   productRepository,
@@ -17,8 +12,6 @@ import type {
   ProductReviewSummaryResponse,
   ProductReviewsPayload,
 } from "@/types/product";
-
-const MAX_OUTPUT_TOKENS = 250;
 
 export class ProductService {
   async listProducts(): Promise<ProductDto[]> {
